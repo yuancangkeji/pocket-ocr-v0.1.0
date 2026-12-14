@@ -1,0 +1,16 @@
+services:
+  app:
+    build:
+      context: .
+    image: pocket-ocr:local
+    ports:
+      - "8000:8000"
+    environment:
+      TESSERACT_PSM: ${TESSERACT_PSM:-6}
+      MAX_IMAGE_MB: ${MAX_IMAGE_MB:-10}
+      OCR_TIMEOUT_SECONDS: ${OCR_TIMEOUT_SECONDS:-25}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-20}
+      TRUST_PROXY_HEADERS: ${TRUST_PROXY_HEADERS:-false}
+      CORS_ORIGINS: ${CORS_ORIGINS:-}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    restart: unless-stopped
